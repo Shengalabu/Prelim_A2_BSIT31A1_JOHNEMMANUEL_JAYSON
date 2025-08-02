@@ -1,0 +1,44 @@
+﻿@model Prelim_A1_BSIT31A1_johnemmenuel_jayson_activity2.Models.Library
+
+@{
+    ViewData["Title"] = "Library Index";
+}
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+
+</head>
+<body>
+    s
+    <div class="container">
+        <h1>@ViewData["Title"]</h1>
+
+        @if (Model.Books != null && Model.Books.Count > 0)
+        {
+            <div class="book-list">
+                @foreach (var book in Model.Books)
+                {
+                    <div class="book-item">
+                        <h3>@book.Title</h3>
+                        <p><strong>Author:</strong> @book.Author.Name</p>
+                        <div class="book-genre">@book.BookGenre.ToString()</div>
+                        <div class="book-details">
+                            <p><strong>Last Borrowed:</strong> @(book.LastBorrowed?.ToString("yyyy-MM-dd") ?? "Never borrowed")</p>
+                            <p><strong>Last Returned:</strong> @(book.LastReturned?.ToString("yyyy-MM-dd") ?? "Never returned")</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="no-books">No books in the library.</p>
+        }
+    </div>
+
+</body>
+</html>
